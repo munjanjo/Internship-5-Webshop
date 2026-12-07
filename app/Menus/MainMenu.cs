@@ -19,7 +19,7 @@ public static class MainMenu
             switch (choice)
             {
                 case "1":
-
+                    ProductMenu.Show();
                     break;
                 case "2":
 
