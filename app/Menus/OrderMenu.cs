@@ -22,7 +22,7 @@ public static class OrderMenu
             switch (choice)
             {
                 case "1":
-
+                    OrderService.PrintAllOrders();
                     break;
                 case "2":
 
