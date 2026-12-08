@@ -25,7 +25,7 @@ public static class OrderMenu
                     OrderService.PrintAllOrders();
                     break;
                 case "2":
-
+                    OrderService.AddNewOrder();
                     break;
                 case "3":
 

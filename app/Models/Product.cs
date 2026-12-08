@@ -16,7 +16,10 @@ public class Product
         Price = price;
         StockQuantity = stockQuantity;
     }
-
+    public void UpdateStockQuantity(int numberOfItems)
+    {
+        StockQuantity -= numberOfItems;
+    }
     public override string ToString() =>
         $"[{Id}] {Name} | {Category} | {Price} EUR | na stanju: {StockQuantity}";
 }
