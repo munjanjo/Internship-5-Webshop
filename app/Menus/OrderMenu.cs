@@ -28,7 +28,7 @@ public static class OrderMenu
                     OrderService.AddNewOrder();
                     break;
                 case "3":
-
+                    OrderService.ChangeOrderStatus();
                     break;
                 case "4":
                     running = false;

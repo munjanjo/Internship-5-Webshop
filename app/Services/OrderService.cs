@@ -96,11 +96,70 @@ public static class OrderService
         {
             foreach (var item in orderItems)
             {
-                item.Product.UpdateStockQuantity(item.Quantity);
+                item.Product.UpdateStockQuantity(-item.Quantity);
             }
             DataStore.Orders.Add(newOrder);
             System.Console.WriteLine("Narudzba uspjesno obavljena!");
         }
+        Console.WriteLine("Pritisni bilo koju tipku...");
+        Console.ReadKey();
+    }
+    public static void ChangeOrderStatus()
+    {
+        foreach (var o in DataStore.Orders)
+        {
+            System.Console.WriteLine(o);
+        }
+        Order? order;
+        while (true)
+        {
+            System.Console.Write("Unesi id narudzbe: ");
+            if (Guid.TryParse(Console.ReadLine()?.Trim(), out Guid id))
+            {
+                order = DataStore.Orders.FirstOrDefault(o => o.Id == id);
+                if (order != null)
+                    break;
+                System.Console.WriteLine("Narudzba s tim id-em ne postoji!");
+            }
+            else
+            {
+                System.Console.WriteLine("Neispravan format id-a!");
+            }
+        }
+
+        if (order.Status == OrderStatus.Otkazano)
+        {
+            System.Console.WriteLine("Otkazanoj narudzbi se ne moze mijenjati status!");
+            Console.WriteLine("Pritisni bilo koju tipku...");
+            Console.ReadKey();
+            return;
+        }
+
+        foreach (var s in Enum.GetValues<OrderStatus>())
+        {
+            System.Console.WriteLine($"{(int)s + 1}) {s}");
+        }
+        int statusNumber;
+        while (true)
+        {
+            System.Console.Write("Odaberi novi status: ");
+            int.TryParse(Console.ReadLine(), out statusNumber);
+            if (Enum.IsDefined(typeof(OrderStatus), statusNumber - 1))
+                break;
+            System.Console.WriteLine("Pogresan unos!");
+        }
+        OrderStatus newStatus = (OrderStatus)(statusNumber - 1);
+
+        if (newStatus == OrderStatus.Otkazano)
+        {
+            foreach (var item in order.Items)
+            {
+                item.Product.UpdateStockQuantity(item.Quantity);
+            }
+        }
+        order.Status = newStatus;
+
+        System.Console.WriteLine("Status promijenjen!");
         Console.WriteLine("Pritisni bilo koju tipku...");
         Console.ReadKey();
     }
