@@ -22,7 +22,7 @@ public static class MainMenu
                     ProductMenu.Show();
                     break;
                 case "2":
-
+                    OrderMenu.Show();
                     break;
                 case "3":
                     running = false;
