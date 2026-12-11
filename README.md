@@ -19,7 +19,7 @@ Skripte izvršiti ovim redoslijedom:
 
 1. `schema.sql` – tablice i constraintovi
 2. `seed.sql` – testni podaci (Mockaroo)
-3. `upiti.sql` – upiti, trigger, funkcija i optimizirani upiti
+3. `query.sql` – upiti, trigger, funkcija i optimizirani upiti
 
 Trigger se kreira tek nakon seeda, inače bi kod unosa stavki smanjivao stanje proizvoda.
 

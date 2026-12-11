@@ -56,7 +56,7 @@ SELECT customer_total_spent('b153f739-2711-4181-9ca4-198f4ca61d46');
 
  CREATE INDEX idx_orders_purchase_date ON orders(purchase_date);
 
-SELECT \*
+SELECT *
 FROM orders
 WHERE purchase_date >= '2025-01-01'
 AND purchase_date < '2026-01-01';
