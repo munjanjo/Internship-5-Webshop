@@ -53,3 +53,19 @@ END;
 $$ LANGUAGE plpgsql;
 
 SELECT customer_total_spent('b153f739-2711-4181-9ca4-198f4ca61d46');
+
+ CREATE INDEX idx_orders_purchase_date ON orders(purchase_date);
+
+SELECT \*
+FROM orders
+WHERE purchase_date >= '2025-01-01'
+AND purchase_date < '2026-01-01';
+
+ CREATE INDEX idx_order_items_prouct_id ON order_items(product_id);
+
+SELECT p.name,
+COUNT(o_i.id) AS items_sold
+FROM products p
+LEFT JOIN order_items o_i ON o_i.product_id=p.id
+GROUP BY p.id,p.name
+ORDER BY items_sold DESC;

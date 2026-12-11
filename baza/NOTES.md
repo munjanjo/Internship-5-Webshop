@@ -23,3 +23,10 @@ transakcija osigurava da se neki postupak mijenjanja podataka unutar baze odradi
 6. Čemu služe VACUUM i autovacuum i zašto uopće nastaju „mrtvi“ redci u bazi?
 
 kada se napravi update ili delete ostavi se stara verzija podatka pa on postaje mrtav ostavlja se u slucjau da neka druga transakcija korisit te podatke te se vacuum onda poziva da ih ocisti , a autovacuum to radi automatski kada se nakupi dovoljno mrtvih redaka.
+
+C) Optimizacija upita
+Upit 1
+Dohvaća sve narudžbe iz 2025. godine:
+SELECT \*
+FROM narudzba
+WHERE EXTRACT(YEAR FROM datum_kupnje) = 2025;
